@@ -35,6 +35,8 @@ class ConnectionHandler:
             bandwidth_required = None
             latency_required = None
             max_number_oxps = None
+            creation_date = data.get("creation_date")
+            last_modified = data.get("last_modified", 0)
             if data.get("endpoints") is not None:  # spec version 2.0.0
                 endpoints = data.get("endpoints")
                 if len(endpoints) > 2:
@@ -90,6 +92,8 @@ class ConnectionHandler:
             max_number_oxps=max_number_oxps,
             ingress_port=ingress_port,
             egress_port=egress_port,
+            creation_date=creation_date,
+            last_modified=last_modified,
         )
 
     def import_connection(self, path) -> Connection:

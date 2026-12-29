@@ -39,6 +39,8 @@ class Connection(Model):
         backup_path_type=None,
         exclusive_links=None,
         inclusive_links=None,
+        creation_date=None,
+        last_modified=0,
     ):  # noqa: E501
         """Connection - a model defined in Swagger
 
@@ -74,6 +76,10 @@ class Connection(Model):
         :type exclusive_links: List[Link]
         :param inclusive_links: The inclusive_links of this Connection.  # noqa: E501
         :type inclusive_links: List[Link]
+        :param creation_date: The creation_date of this Connection.  # noqa: E501
+        :type creation_date: datetime
+        :param last_modified: The last_modified of this Connection.  # noqa: E501
+        :type last_modified: object
         """
         self.swagger_types = {
             "id": str,
@@ -92,6 +98,8 @@ class Connection(Model):
             "backup_path_type": str,
             "exclusive_links": List[Link],
             "inclusive_links": List[Link],
+            "creation_date": datetime,
+            "last_modified": object,
         }
 
         self.attribute_map = {
@@ -111,6 +119,8 @@ class Connection(Model):
             "backup_path_type": "backup_path_type",
             "exclusive_links": "exclusive_links",
             "inclusive_links": "inclusive_links",
+            "creation_date": "creation_date",
+            "last_modified": "last_modified",
         }
         self._id = id
         self._name = name
@@ -128,6 +138,8 @@ class Connection(Model):
         self._backup_path_type = backup_path_type
         self._exclusive_links = exclusive_links
         self._inclusive_links = inclusive_links
+        self._creation_date = creation_date
+        self._last_modified = last_modified
 
     @classmethod
     def from_dict(cls, dikt):
@@ -524,3 +536,45 @@ class Connection(Model):
         """
 
         self._inclusive_links = inclusive_links
+
+    @property
+    def creation_date(self):
+        """Gets the creation_date of this Connection.
+
+
+        :return: The creation_date of this Connection.
+        :rtype: datetime
+        """
+        return self._creation_date
+
+    @creation_date.setter
+    def creation_date(self, creation_date):
+        """Sets the creation_date of this Connection.
+
+
+        :param creation_date: The creation_date of this Connection.
+        :type creation_date: datetime
+        """
+
+        self._creation_date = creation_date
+
+    @property
+    def last_modified(self):
+        """Gets the last_modified of this Connection.
+
+
+        :return: The last_modified of this Connection.
+        :rtype: object
+        """
+        return self._last_modified
+
+    @last_modified.setter
+    def last_modified(self, last_modified):
+        """Sets the last_modified of this Connection.
+
+
+        :param last_modified: The last_modified of this Connection.
+        :type last_modified: object
+        """
+
+        self._last_modified = last_modified

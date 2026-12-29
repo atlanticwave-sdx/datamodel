@@ -267,6 +267,28 @@
                     "email": "muhaziz@fiu.edu"
                 }]
             ]
+        },
+        "creation_date": {
+            "type": "string",
+            "format": "date-time",
+            "default": "",
+            "title": "The creation_date Schema",
+            "examples": [
+                "2024-05-22T00:00:00Z"
+            ]
+        },
+        "last_modified": {
+            "type": [
+                "string",
+                "number"
+            ],
+            "default": 0,
+            "title": "The last_modified Schema",
+            "examples": [
+                0,
+                "0",
+                "2024-05-22T00:00:00Z"
+            ]
         }
     },
     "examples": [{
